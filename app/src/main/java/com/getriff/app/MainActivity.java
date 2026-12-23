@@ -29,7 +29,7 @@ public final class MainActivity extends Activity {
     private static final String HOME = "file:///android_asset/index.html";
     private static final String[] ORIGINS = {
         "https://riff.muhammed-gar-1117.chatgpt.site",
-        "https://getriff.v6.rocks"
+        "https://riff.run.place"
     };
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
     private WebView web;
