@@ -1,0 +1,37 @@
+name: Build Riff APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'scripts/**'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, sign and verify
+        run: bash scripts/build-apk.sh
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Riff-APK
+          path: |
+            build/Riff.apk
+            build/Riff.apk.sha256
+          if-no-files-found: error
+          retention-days: 7
+      - name: Publish initial test release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0.0-test >/dev/null 2>&1; then
+            echo "Initial test release already exists; not replacing its signed APK."
+          else
+            gh release create v1.0.0-test build/Riff.apk build/Riff.apk.sha256 --title "Riff Android 1.0.0 (test)" --notes "Lightweight Android wrapper for Riff. Android 6.0+. Internet is required. Signed for sideloading with a one-time test key; future builds may require uninstalling this version. Not a Play Store release." --prerelease --target "${GITHUB_SHA}"
+          fi
