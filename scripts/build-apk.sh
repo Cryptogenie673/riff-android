@@ -9,7 +9,7 @@ test -x "$TOOLS/aapt2"
 rm -rf build
 mkdir -p build/generated build/classes build/dex
 "$TOOLS/aapt2" compile --dir app/src/main/res -o build/compiled.zip
-"$TOOLS/aapt2" link -I "$ANDROID" --manifest app/src/main/AndroidManifest.xml --java build/generated --min-sdk-version 23 --target-sdk-version 34 -o build/unsigned.apk build/compiled.zip
+"$TOOLS/aapt2" link -I "$ANDROID" --manifest app/src/main/AndroidManifest.xml --java build/generated -A app/src/main/assets --min-sdk-version 23 --target-sdk-version 34 -o build/unsigned.apk build/compiled.zip
 find app/src/main/java build/generated -name '*.java' > build/sources.txt
 javac -source 8 -target 8 -encoding UTF-8 -classpath "$ANDROID" -d build/classes @build/sources.txt
 jar cf build/classes.jar -C build/classes .

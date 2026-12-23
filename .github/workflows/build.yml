@@ -30,8 +30,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0-test >/dev/null 2>&1; then
+          if gh release view v1.0.1-test >/dev/null 2>&1; then
             echo "Initial test release already exists; not replacing its signed APK."
           else
-            gh release create v1.0.0-test build/Riff.apk build/Riff.apk.sha256 --title "Riff Android 1.0.0 (test)" --notes "Lightweight Android wrapper for Riff. Android 6.0+. Internet is required. Signed for sideloading with a one-time test key; future builds may require uninstalling this version. Not a Play Store release." --prerelease --target "${GITHUB_SHA}"
+            gh release create v1.0.1-test build/Riff.apk build/Riff.apk.sha256 --title "Riff Android 1.0.1 (test)" --notes "Riff Android now bundles its interface locally and connects to the live Riff API. Android 6.0+. Internet is required for generation. Signed for sideloading with a one-time test key; future builds may require uninstalling this version. Not a Play Store release." --prerelease --target "${GITHUB_SHA}"
           fi

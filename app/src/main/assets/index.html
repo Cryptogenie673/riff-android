@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c100e"><meta name="description" content="Riff generates short, context-aware replies to X posts.">
+<title>Riff — Reply studio</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="styles.css">
+<script>try{const t=localStorage.getItem('riff-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html" aria-label="Riff home"><span class="brand-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="wordmark">Riff</span></a>
+    <span class="header-divider" aria-hidden="true"></span>
+    <span class="header-label">Reply studio</span>
+    <div class="top-actions">
+      <button id="theme-toggle" class="icon-button" aria-label="Switch to light theme" title="Switch theme"><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20.5 15.5A9 9 0 0 1 8.5 3.5 9 9 0 1 0 20.5 15.5Z"/></svg></button>
+      <button id="history-open" class="header-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8m0-5v5h5"/><path d="M12 7v5l3 2"/></svg><span>History</span></button>
+    </div>
+  </div>
+</header>
+<main class="page">
+  <section class="intro">
+    <div class="hero-copy"><h1>Make your next<br><span>reply count.</span></h1><p>Paste any X post. Get a short, thoughtful comment that sounds like you.</p></div>
+    <div class="intro-aside"><div class="engine" title="Uses Gemini’s free tier, subject to usage limits"><span class="engine-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M13 2 4 13h7l-1 9 10-12h-7l1-8Z"/></svg></span><div><strong>Gemini</strong><span>Free-tier AI</span></div></div></div>
+  </section>
+  <div class="workspace">
+    <section class="panel composer" aria-labelledby="compose-title">
+      <div class="panel-header"><div class="panel-heading"><span class="panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="3"/><path d="M9 9h6m-6 4h6m-6 4h3"/></svg></span><div><h2 id="compose-title">Original post</h2><p>Paste the post you want to respond to.</p></div></div><button class="text-button" id="example">Try example</button></div>
+      <div class="panel-body">
+        <div class="input-wrap">
+          <textarea id="post" maxlength="12000" placeholder="Paste or type an X post…" aria-label="Original X post"></textarea>
+          <div class="input-footer"><button id="paste" class="quiet small"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="7" y="5" width="13" height="16" rx="2"/><rect x="10" y="3" width="7" height="4" rx="1"/><path d="M4 16V7a2 2 0 0 1 2-2"/></svg>Paste</button><div class="count-group"><span id="count">0 / 12,000</span><button class="quiet small" id="clear">Clear</button></div></div>
+        </div>
+        <div class="field">
+          <label id="tone-label">Reply style</label>
+          <div class="chips" id="tones" role="group" aria-labelledby="tone-label">
+            <button type="button" class="chip active" data-tone="Natural" aria-pressed="true"><span class="chip-check" aria-hidden="true"></span>Natural</button>
+            <button type="button" class="chip" data-tone="Witty" aria-pressed="false"><span class="chip-check" aria-hidden="true"></span>Witty</button>
+            <button type="button" class="chip" data-tone="Insightful" aria-pressed="false"><span class="chip-check" aria-hidden="true"></span>Insightful</button>
+            <button type="button" class="chip" data-tone="Skeptical" aria-pressed="false"><span class="chip-check" aria-hidden="true"></span>Skeptical</button>
+            <button type="button" class="chip" data-tone="Crypto-native" aria-pressed="false"><span class="chip-check" aria-hidden="true"></span>Crypto-native</button>
+            <button type="button" class="chip" data-tone="Supportive" aria-pressed="false"><span class="chip-check" aria-hidden="true"></span>Supportive</button>
+          </div>
+        </div>
+        <div class="field length"><label for="length">Maximum words</label><select id="length"><option value="8">8 · Very short</option><option value="15" selected>15 · Short</option><option value="25">25 · A little more</option></select></div>
+        <details class="advanced"><summary><span class="plus-icon" aria-hidden="true"></span>Add context <span class="optional">(optional)</span></summary><textarea id="context" maxlength="1000" placeholder="Your own take, a detail to mention, or a tone to avoid…" aria-label="Optional context"></textarea></details>
+        <button class="primary" id="generate" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 13h7l-1 9 10-12h-7l1-8Z"/></svg><span id="generate-label">Generate comment</span><kbd class="shortcut">Ctrl ↵</kbd></button>
+        <div class="status" id="status" role="status" aria-live="polite"></div><button class="secondary" id="cancel" hidden>Cancel generation</button>
+      </div>
+    </section>
+    <section class="panel results" aria-labelledby="result-title">
+      <div class="panel-header"><div class="panel-heading"><span class="panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"/><path d="M7 10h10m-10 3h6"/></svg></span><div><h2 id="result-title">Your comment <span id="result-count" class="sr-only">0</span></h2><p>Ready to review, copy and post.</p></div></div><button class="text-button regenerate" id="regenerate" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5m-4 4a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></svg><span>Regenerate</span></button></div>
+      <div class="results-body">
+        <div id="replies" aria-live="polite"><div class="empty"><div class="empty-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9h24a5 5 0 0 1 5 5v16a5 5 0 0 1-5 5H23l-10 7v-7h-1a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5Z"/><path d="M15 19h18M15 25h12"/></svg></div><h3>Good words start here</h3><p>Your generated comment will appear here, ready to copy.</p></div></div>
+        <div class="result-bottom"><div class="privacy-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 5 8 8 9 3-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg><span>Nothing is posted automatically. You’re always in control.</span></div><details class="handoff-details"><summary>Having trouble generating?</summary><div class="handoff"><div><h3>Use ChatGPT instead</h3><p>Copy a tailored prompt to generate a reply there.</p></div><button id="prompt-copy" class="secondary" disabled>Copy prompt</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="text-button">Open ChatGPT</a></div><details class="import"><summary>Import ChatGPT replies</summary><textarea id="import-text" placeholder="Paste a generated reply here…" aria-label="Replies to import"></textarea><button id="import-button" class="secondary">Import replies</button><p class="fine-print" id="import-status" role="status"></p></details></details></div>
+      </div>
+    </section>
+  </div>
+  <footer><span class="footer-brand">Riff</span><span>Posts are sent to Gemini for processing. Avoid sharing private information.</span><span class="footer-model">Free-tier AI</span></footer>
+</main>
+<dialog id="history"><div class="dialog-head"><div><h2>Reply history</h2><p class="fine-print">Your recent comments, saved on this device.</p></div><button class="icon-button close" data-close="history" aria-label="Close history"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="history-list"></div><button id="history-clear" class="secondary">Clear history</button></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
