@@ -26,12 +26,13 @@ jobs:
             build/Riff.apk.sha256
           if-no-files-found: error
           retention-days: 7
-      - name: Publish initial test release
+      - name: Publish 1.0.2 test release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.1-test >/dev/null 2>&1; then
-            echo "Initial test release already exists; not replacing its signed APK."
+          grep -F "versionCode='3' versionName='1.0.2'" build/badging.txt
+          if gh release view v1.0.2-test >/dev/null 2>&1; then
+            echo "This test release already exists; not replacing its signed APK."
           else
-            gh release create v1.0.1-test build/Riff.apk build/Riff.apk.sha256 --title "Riff Android 1.0.1 (test)" --notes "Riff Android now bundles its interface locally and connects to the live Riff API. Android 6.0+. Internet is required for generation. Signed for sideloading with a one-time test key; future builds may require uninstalling this version. Not a Play Store release." --prerelease --target "${GITHUB_SHA}"
+            gh release create v1.0.2-test build/Riff.apk build/Riff.apk.sha256 --title "Riff Android 1.0.2 (test)" --notes "Updates Riff’s backup API address to riff.run.place; the original hosting endpoint remains primary. Bundled interface works without a network roundtrip. Android 6.0+. Internet is required for generation. Signed for sideloading with a one-time test key; future builds may require uninstalling this version. Not a Play Store release." --prerelease --target "${GITHUB_SHA}"
           fi
